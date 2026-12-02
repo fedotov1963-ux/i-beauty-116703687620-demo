@@ -86,8 +86,8 @@
 
   /* ---- акт 1 · лента работ ---------------------------------------------------- */
   .gal { display: flex; flex-direction: column; justify-content: center; height: 100%; padding-top: 4.5rem; }
-  .gal__rail { padding-inline: var(--v-gutter); align-items: flex-start; gap: clamp(1rem, 2.5vw, 2.5rem); }
-  .gal__intro { flex: none; width: clamp(18rem, 28vw, 27rem); padding-top: clamp(.5rem, 4vh, 3rem); padding-right: var(--v-6); }
+  .gal__rail { width: auto; padding-inline: var(--v-gutter); align-items: flex-start; gap: clamp(1rem, 2.5vw, 2.5rem); }
+  .gal__intro { flex: none; width: clamp(14rem, 21vw, 22rem); padding-top: clamp(.5rem, 4vh, 3rem); padding-right: var(--v-6); }
   .gal__intro .v-label { display: block; margin-bottom: var(--v-5); }
   .gal__intro h1 { font-size: clamp(1.9rem, 1.1rem + 1.9vw, 2.7rem); line-height: 1.08; }
   .gal__intro p { margin-top: var(--v-5); color: var(--v-ink-soft); max-width: 30ch; text-wrap: pretty; }
@@ -96,7 +96,8 @@
   .gal__price b { font-family: var(--v-font-display); font-weight: 400; font-size: var(--v-t-lg); color: var(--v-accent-deep); white-space: nowrap; }
   .gal__intro .v-btn { margin-top: var(--v-6); }
 
-  .work { flex: none; width: min(clamp(240px, 30vw, 400px), calc((100svh - 15rem) * .75)); }
+  /* все пять работ видны сразу, без прокрутки: делим оставшуюся ширину поровну */
+  .work { flex: 1 1 0; min-width: 0; }
   .work__card { display: block; background: var(--v-surface); border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-e1); cursor: zoom-in; }
   .work__card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
   /* подпись – факт, она есть всегда; активная отличается номером и полной плотностью */
@@ -119,10 +120,11 @@
   .pointer__name { color: var(--v-ink); }
   @media (max-width: 860px) {
     .gal { padding-top: 5rem; }
-    .gal__intro { width: 56vw; padding-top: 0; padding-right: var(--v-3); }
+    .gal__rail { flex-wrap: wrap; row-gap: var(--v-5); }
+    .gal__intro { width: 100%; padding-top: 0; padding-right: 0; }
     .gal__intro h1 { font-size: var(--v-t-xl); }
-    .work { width: min(78vw, calc((100svh - 14rem) * .75)); }
-    .pointer { top: 4.4rem; gap: var(--v-3); }
+    .work { flex: 1 1 calc(50% - var(--v-3)); }
+    .pointer { display: none; }
   }
   /* Тач: движок делает сцену горизонтальной прокруткой пальцем. Свой JS выносит вводную
      карточку и указатель над ленту (класс gal--touch), лента начинается с работы 01 целиком. */
@@ -245,6 +247,7 @@
   .v-page [data-v-act="pan"], .v-page [data-v-act="pin"] { height: auto; }
   .v-page [data-v-stage] { position: relative; height: auto; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
   .v-page #zapis .close { height: auto; min-height: 100svh; }
+  .v-page .pointer { display: none; }
   @media (max-width: 480px) { .v-page .bar .index { display: none; } }
   @media (max-width: 600px) {
     .v-page .bar__mark span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
